@@ -9,5 +9,7 @@ models:
   fuel_prices:
     staging:
       +materialized: view
+    intermediate:
+      +materialized: table
     marts:
       +materialized: table
