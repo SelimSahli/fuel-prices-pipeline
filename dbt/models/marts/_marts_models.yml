@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: dim_stations
+    description: "Dimension des stations : une ligne par station avec ses informations les plus récentes."
+    columns:
+      - name: station_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_current_prices
+    description: "Prix le plus récent de chaque carburant par station, avec indicateurs d'ancienneté et d'anomalie."
+    columns:
+      - name: station_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_stations')
+                field: station_id
+      - name: is_stale
+        description: "Vrai si le prix date de plus de 7 jours avant la dernière récupération."
+      - name: is_outlier
+        description: "Vrai si le prix sort de la fourchette réaliste du carburant."
